@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        {% block title %}
+        {% endblock %}
+    </title>
+</head>
+
+<body>
+    <heder>
+        <h1> Welcome to my site</h1>
+        <nav>
+            <a href="/">Home</a>
+        </nav>
+    </heder>
+
+    {% with message = get_flashed_messages() %}
+    {% if message %}
+    <ul style="color: green;">
+        {% for msg in message %}
+        <li>{{msg}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+
+</body>
+
+</html>

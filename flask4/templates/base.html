@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html> 
+<head>
+     <title>{% block title %} Document {% endblock %}</title>
+     <style>
+        body{font-family: Arial, Helvetica, sans-serif; }
+        header{ background-color: #333; color: white; padding: 10px;}
+        footer{background-color: yellow; padding: 10px; margin-top: 20px;}
+     </style>
+</head>
+<body>
+    <header>
+        <h2>My Site</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <h3>@2026 A SUPER OWN WEBSITE GONNA BE LOUNCH</h3>
+    </footer>
+</body>
+</html>

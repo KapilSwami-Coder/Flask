@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html  >
+<head>
+    
+    <title>
+        {% block title %} Flask-WTF Form {% endblock %}</title>
+</head>
+<body>
+    <h1>Flask-WTF Registration</h1>
+
+{% with messages = get_flashed_messages(with_categories=True) %}
+
+{% if message %}
+        {% for category, msg in messages %}
+        <p style="color: green;"></p>
+        {% endfor %}
+{% endif %}
+{% endwith %}
+{% block content %}
+{% endblock %}
+       
+</body>
+</html>

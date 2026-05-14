@@ -1,0 +1,24 @@
+<h2>Welcome {{ user.username }}</h2>
+
+<input type="text" id="newname" placeholder="New Username">
+<button onclick="updateName()">Update Username</button>
+
+<br><br>
+<a href="/logout">Logout</a>
+
+<script>
+function updateName() {
+    let name = document.getElementById("newname").value;
+
+    fetch("/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: name })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
